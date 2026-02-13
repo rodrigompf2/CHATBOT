@@ -25,6 +25,7 @@ async function enviarZapi(target, message) {
 const estados = {};
 
 app.post('/webhook', async (req, res) => {
+   console.log(JSON.stringify(req.body) );
     const { phone, text, isGroup, fromMe } = req.body;
 
     if (isGroup || !phone) return res.sendStatus(200);
@@ -95,4 +96,4 @@ app.post('/webhook', async (req, res) => {
     res.sendStatus(200);
 });
 
-app.listen(3000, () => console.log(`🐯 SHE-RA ONLINE (Com bloqueio de sobreposição)`));
+app.listen(3000, () => console.log(`🐯 SHE-RA ONLINE`));
